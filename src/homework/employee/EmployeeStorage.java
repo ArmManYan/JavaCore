@@ -1,5 +1,9 @@
 package homework.employee;
 
+import java.util.Scanner;
+import homework.Department;
+import homework.EmployeeStatus;
+
 public class EmployeeStorage {
     private Employee[] employees = new Employee[5];
     private int size = 0;
@@ -12,20 +16,25 @@ public class EmployeeStorage {
         employees = tmp;
     }
 
-    public void add(Employee employee) {
+    public void add(Employee employee) throws Exceptions.DuplicateEmployeeException {
+        for (int i = 0; i < size; i++) {
+            if (employees[i].getEmployeeID().equals(employee.getEmployeeID())) {
+                throw new Exceptions.DuplicateEmployeeException("Employee with ID " + employee.getEmployeeID() + " already exists");
+            }
+        }
         if (size == employees.length) {
             extend();
         }
         employees[size++] = employee;
     }
 
-    public Employee getById(String employeeId) {
+    public Employee getById(String employeeId) throws Exceptions.EmployeeNotFoundException {
         for (int i = 0; i < size; i++) {
             if (employees[i].getEmployeeID().equals(employeeId)) {
                 return employees[i];
             }
         }
-        return null;
+        throw new Exceptions.EmployeeNotFoundException("Employee with ID " + employeeId + " not found");
     }
 
     public void printAll() {
@@ -40,15 +49,15 @@ public class EmployeeStorage {
     }
 
     public void searchById(String employeeId) {
-        Employee e = getById(employeeId);
-        if (e == null) {
-            System.out.println("Employee with ID " + employeeId + " not found.");
-            return;
+        try {
+            Employee e = getById(employeeId);
+            System.out.println("Employee found:");
+            System.out.println(e.getName() + " " + e.getSurname());
+            System.out.println("Position: " + e.getPosition());
+            System.out.println("Company: " + (e.getCompany() == null ? "none" : e.getCompany().getName()));
+        } catch (Exceptions.EmployeeNotFoundException ex) {
+            System.out.println(ex.getMessage());
         }
-        System.out.println("Employee found:");
-        System.out.println(e.getName() + " " + e.getSurname());
-        System.out.println("Position: " + e.getPosition());
-        System.out.println("Company: " + (e.getCompany() == null ? "none" : e.getCompany().getName()));
     }
 
     public void searchByCompanyName(String companyName) {
@@ -81,6 +90,58 @@ public class EmployeeStorage {
         }
         if (!found) {
             System.out.println("No employees in this company.");
+        }
+    }
+
+    public void printByDepartment(Department department) {
+        boolean found = false;
+        System.out.println("Employees in " + department);
+        for (int i = 0; i < size; i++) {
+            if (employees[i].getDepartment() == department) {
+                System.out.println(employees[i].getEmployeeID() + " "
+                        + employees[i].getName() + " " + employees[i].getSurname());
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No employees in " + department);
+        }
+    }
+
+    public void searchByStatus(EmployeeStatus status) {
+        int found = 0;
+        System.out.println(status + " :employees");
+        for (int i = 0; i < size; i++) {
+            if (employees[i].getStatus().equals(status)) {
+                System.out.println(employees[i].getEmployeeID() + " - "
+                        + employees[i].getName() + " " + employees[i].getSurname());
+            }
+            found++;
+        }
+        if (found == 0) {
+            System.out.println("No employees found with status " + status + ".");
+        }
+    }
+    public void changeEmployeeSalary(Scanner scanner) {
+        System.out.println("Enter employee ID:");
+        try {
+            Employee employee = getById(scanner.nextLine());
+
+            double current = employee.getSalary();
+            String currentText = (current == (long) current) ? String.valueOf((long) current) : String.valueOf(current);
+            System.out.println("Current salary: " + currentText);
+
+            System.out.println("Enter new salary:");
+            double newSalary = Double.parseDouble(scanner.nextLine().trim());
+
+            employee.setSalary(newSalary);
+            System.out.println("Salary successfully updated.");
+        } catch (Exceptions.EmployeeNotFoundException | Exceptions.InvalidSalaryException e) {
+            System.out.println(e.getMessage());
+        } catch (NumberFormatException e) {
+            System.out.println("Salary must be a number.");
+        } finally {
+            System.out.println("Operation finished"); // bonus 4
         }
     }
 }

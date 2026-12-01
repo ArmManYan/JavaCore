@@ -19,13 +19,13 @@ public class CompanyStorage {
         companies[size++] = company;
     }
 
-    public Company getById(String companyId) {
+    public Company getById(String companyId) throws Exceptions.CompanyNotFoundException{
         for (int i = 0; i < size; i++) {
             if (companies[i].getCompanyId().equals(companyId)) {
                 return companies[i];
             }
         }
-        return null;
+        throw new Exceptions.CompanyNotFoundException("Company with ID " + companyId + " not found.");
     }
 
     public void printAll() {
@@ -42,13 +42,13 @@ public class CompanyStorage {
     }
 
     public void printById(String companyId) {
-        Company company = getById(companyId);
-        if (company == null) {
-            System.out.println("Company not found.");
-        } else {
+        try {
+            Company company = getById(companyId);
             System.out.println("Company found:");
             System.out.println();
             System.out.println(company);
+        } catch (Exceptions.CompanyNotFoundException ex) {
+            System.out.println("Error: " + ex.getMessage());
         }
     }
 }

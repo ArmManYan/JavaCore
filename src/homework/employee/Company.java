@@ -1,5 +1,8 @@
 package homework.employee;
 
+import homework.Department;
+
+import java.util.Date;
 import java.util.Objects;
 
 public class Company {
@@ -18,15 +21,37 @@ public class Company {
         this.country = country;
     }
 
-    public void setCompanyId(String companyId) { this.companyId = companyId; }
-    public void setName(String name) { this.name = name; }
-    public void setIndustry(String industry) { this.industry = industry; }
-    public void setCountry(String country) { this.country = country; }
+    public void setCompanyId(String companyId) {
+        this.companyId = companyId;
+    }
 
-    public String getCompanyId() { return companyId; }
-    public String getName() { return name; }
-    public String getIndustry() { return industry; }
-    public String getCountry() { return country; }
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setIndustry(String industry) {
+        this.industry = industry;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
+    }
+
+    public String getCompanyId() {
+        return companyId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getIndustry() {
+        return industry;
+    }
+
+    public String getCountry() {
+        return country;
+    }
 
     @Override
     public String toString() {
@@ -48,4 +73,5 @@ public class Company {
     public int hashCode() {
         return Objects.hash(companyId);
     }
+
 }
