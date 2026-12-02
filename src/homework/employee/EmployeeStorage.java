@@ -115,8 +115,8 @@ public class EmployeeStorage {
             if (employees[i].getStatus().equals(status)) {
                 System.out.println(employees[i].getEmployeeID() + " - "
                         + employees[i].getName() + " " + employees[i].getSurname());
+                found++;
             }
-            found++;
         }
         if (found == 0) {
             System.out.println("No employees found with status " + status + ".");

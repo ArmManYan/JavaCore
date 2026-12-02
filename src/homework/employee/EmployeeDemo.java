@@ -62,8 +62,8 @@ public class EmployeeDemo {
                     double salary;
                     try {
                         salary = Double.parseDouble(scanner.nextLine().trim());
-                    } catch (NumberFormatException | Exceptions.InvalidSalaryException e) {
-                        System.out.println(e.getMessage());
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid salary format. Please enter a number.");
                         break;
                     }
 
@@ -87,7 +87,7 @@ public class EmployeeDemo {
                     try {
                         employeeStorage.add(new Employee(name, surname, id, salary, company, position, department));
                         System.out.println("Employee successfully added!");
-                    } catch (Exceptions.DuplicateEmployeeException e) {
+                    } catch (Exceptions.DuplicateEmployeeException | Exceptions.InvalidSalaryException e) {
                         System.out.println(e.getMessage());
                     }
                     break;
@@ -209,23 +209,25 @@ public class EmployeeDemo {
                     employeeStorage.searchByStatus(status);
                     break;
                 }
-                case 14: {
+                case 15: {
                     employeeStorage.changeEmployeeSalary(scanner);
                     break;
                 }
-                case 15: {
+                case 16: {
                     System.out.println("Available statuses:");
                     System.out.println();
                     for (EmployeeStatus status : EmployeeStatus.values()) {
                         System.out.println(status);
                     }
+                    break;
                 }
-                case 16: {
+                case 17: {
                     System.out.println("Available departments:");
                     System.out.println();
                     for (Department department : Department.values()) {
                         System.out.println(department);
                     }
+                    break;
                 }
                 default:
                     System.out.println("Wrong command, try again.");
