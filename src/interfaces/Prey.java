@@ -1,4 +1,6 @@
 package interfaces;
 
-public interface prey {
+public interface Prey {
+
+    void flee();
 }
